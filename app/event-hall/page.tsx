@@ -4,6 +4,7 @@ import type React from "react"
 import { useState, useEffect } from "react"
 import AnimatedParticles from "@/components/animated-particles"
 import ConfettiAnimation from "@/components/confetti-animation"
+import CustomTimePicker from "@/components/custom-time-picker"
 
 interface Particle {
   id: number
@@ -41,6 +42,7 @@ export default function EventHallPage() {
   const [showConfetti, setShowConfetti] = useState(false)
   const [particles, setParticles] = useState<Particle[]>([])
   const [isMounted, setIsMounted] = useState(false)
+  const [focusedField, setFocusedField] = useState<string>("")
 
   useEffect(() => {
     setIsMounted(true)
@@ -146,125 +148,209 @@ export default function EventHallPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-muted/50">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2 text-center animate-fade-in">
-            Book Your Event
-          </h2>
-          <p
-            className="text-center text-foreground/60 mb-8 sm:mb-12 text-sm sm:text-base animate-fade-in"
-            style={{ animationDelay: "0.1s" }}
-          >
-            Fill in your details and we'll confirm your booking
-          </p>
+      <section className="py-16 sm:py-20 bg-gradient-to-b from-background to-muted/30">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-block mb-4 px-4 py-2 bg-primary/10 rounded-full">
+              <span className="text-primary text-sm font-semibold flex items-center gap-2">
+                <i className="fas fa-calendar-check"></i>
+                Easy Booking Process
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3 animate-fade-in">
+              Book Your Event
+            </h2>
+            <p className="text-foreground/60 text-base sm:text-lg animate-fade-in" style={{ animationDelay: "0.1s" }}>
+              Fill in your details and we'll confirm your booking instantly
+            </p>
+          </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="bg-background rounded-xl p-6 sm:p-8 border border-border animate-scale-in"
-          >
-            <div className="space-y-4 sm:space-y-6 mb-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="animate-fade-in-up" style={{ animationDelay: "0s" }}>
-                  <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">
-                    Full Name <span className="text-primary">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    placeholder="Your name"
-                    className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                    required
-                  />
+          <div className="bg-gradient-to-br from-background via-background to-muted/20 rounded-3xl p-8 sm:p-10 border-2 border-primary/20 shadow-[0_20px_60px_-15px_rgba(91,79,196,0.3)] animate-scale-in relative overflow-hidden backdrop-blur-sm">
+            <div className="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-primary via-secondary to-accent shadow-lg"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 pointer-events-none"></div>
+
+            <div className="space-y-6 mb-8">
+              {/* Personal Information Section */}
+              <div className="space-y-6">
+                <div className="flex items-center gap-2 pb-3 border-b border-border/50">
+                  <i className="fas fa-user text-xl text-primary"></i>
+                  <h3 className="text-lg font-bold text-foreground">Personal Information</h3>
                 </div>
 
-                <div className="animate-fade-in-up" style={{ animationDelay: "0.05s" }}>
-                  <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">
-                    Phone <span className="text-primary">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="Your phone"
-                    className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                    required
-                  />
-                </div>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="animate-fade-in-up group" style={{ animationDelay: "0s" }}>
+                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Full Name <span className="text-primary">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        onFocus={() => setFocusedField("name")}
+                        onBlur={() => setFocusedField("")}
+                        placeholder="Enter your full name"
+                        className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth ${focusedField === "name" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                          }`}
+                      />
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-                  <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">Event Type</label>
-                  <select
-                    name="eventType"
-                    value={formData.eventType}
-                    onChange={handleInputChange}
-                    className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                  >
-                    {eventTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
-                  <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">
-                    Event Date <span className="text-primary">*</span>
-                  </label>
-                  <input
-                    type="date"
-                    name="eventDate"
-                    value={formData.eventDate}
-                    onChange={handleInputChange}
-                    min={new Date().toISOString().split("T")[0]}
-                    className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                    required
-                  />
+                  <div className="animate-fade-in-up group" style={{ animationDelay: "0.05s" }}>
+                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Phone Number <span className="text-primary">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        onFocus={() => setFocusedField("phone")}
+                        onBlur={() => setFocusedField("")}
+                        placeholder="Enter your phone number"
+                        className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth ${focusedField === "phone" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                          }`}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-                  <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">Time Slot</label>
-                  <select
-                    name="timeSlot"
-                    value={formData.timeSlot}
-                    onChange={handleInputChange}
-                    className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                  >
-                    {timeSlots.map((slot) => (
-                      <option key={slot} value={slot}>
-                        {slot}
-                      </option>
-                    ))}
-                  </select>
+              {/* Event Details Section */}
+              <div className="space-y-6 pt-4">
+                <div className="flex items-center gap-2 pb-3 border-b border-border/50">
+                  <i className="fas fa-calendar-star text-xl text-primary"></i>
+                  <h3 className="text-lg font-bold text-foreground">Event Details</h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Event Type
+                    </label>
+                    <div className="relative">
+                      <select
+                        name="eventType"
+                        value={formData.eventType}
+                        onChange={handleInputChange}
+                        onFocus={() => setFocusedField("eventType")}
+                        onBlur={() => setFocusedField("")}
+                        className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth appearance-none cursor-pointer ${focusedField === "eventType" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                          }`}
+                      >
+                        {eventTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-foreground/50">
+                        ▼
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
+                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Event Date <span className="text-primary">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      name="eventDate"
+                      value={formData.eventDate}
+                      onChange={handleInputChange}
+                      onFocus={() => setFocusedField("eventDate")}
+                      onBlur={() => setFocusedField("")}
+                      min={new Date().toISOString().split("T")[0]}
+                      className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth ${focusedField === "eventDate" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                        }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Time Slot
+                    </label>
+                    <div className="relative">
+                      <select
+                        name="timeSlot"
+                        value={formData.timeSlot}
+                        onChange={handleInputChange}
+                        onFocus={() => setFocusedField("timeSlot")}
+                        onBlur={() => setFocusedField("")}
+                        className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth appearance-none cursor-pointer ${focusedField === "timeSlot" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                          }`}
+                      >
+                        {timeSlots.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-foreground/50">
+                        ▼
+                      </div>
+                    </div>
+                  </div>
+
+                  {formData.timeSlot === "Custom Time" ? (
+                    <div className="animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
+                      <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Custom Time <span className="text-primary">*</span>
+                      </label>
+                      <div className={`border-2 rounded-xl bg-muted/30 transition-smooth ${focusedField === "customTime" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                        }`}>
+                        <CustomTimePicker
+                          value={formData.customTime || ""}
+                          onChange={(value) => {
+                            setFormData((prev) => ({
+                              ...prev,
+                              customTime: value,
+                            }))
+                          }}
+                          onFocus={() => setFocusedField("customTime")}
+                          onBlur={() => setFocusedField("")}
+                          focused={focusedField === "customTime"}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
+                      <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Number of Guests <span className="text-primary">*</span>
+                      </label>
+                      <input
+                        type="number"
+                        name="guests"
+                        value={formData.guests}
+                        onChange={handleInputChange}
+                        onFocus={() => setFocusedField("guests")}
+                        onBlur={() => setFocusedField("")}
+                        placeholder="Expected number of guests"
+                        min="1"
+                        max="200"
+                        className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth ${focusedField === "guests" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                          }`}
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {formData.timeSlot === "Custom Time" && (
-                  <div className="animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
-                    <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">
-                      Enter Custom Time <span className="text-primary">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="customTime"
-                      value={formData.customTime}
-                      onChange={handleInputChange}
-                      placeholder="e.g., 2PM - 5PM"
-                      className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                      required={formData.timeSlot === "Custom Time"}
-                    />
-                  </div>
-                )}
-
-                {formData.timeSlot !== "Custom Time" && (
-                  <div className="animate-fade-in-up" style={{ animationDelay: "0.25s" }}>
-                    <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">
+                  <div className="animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
                       Number of Guests <span className="text-primary">*</span>
                     </label>
                     <input
@@ -272,56 +358,55 @@ export default function EventHallPage() {
                       name="guests"
                       value={formData.guests}
                       onChange={handleInputChange}
-                      placeholder="Expected guests"
+                      onFocus={() => setFocusedField("guests")}
+                      onBlur={() => setFocusedField("")}
+                      placeholder="Expected number of guests"
                       min="1"
                       max="200"
-                      className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                      required
+                      className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm transition-smooth ${focusedField === "guests" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                        }`}
                     />
                   </div>
                 )}
-              </div>
 
-              {formData.timeSlot === "Custom Time" && (
-                <div className="animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-                  <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">
-                    Number of Guests <span className="text-primary">*</span>
+                <div className="animate-fade-in-up" style={{ animationDelay: "0.35s" }}>
+                  <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Special Requests
                   </label>
-                  <input
-                    type="number"
-                    name="guests"
-                    value={formData.guests}
+                  <textarea
+                    name="specialNotes"
+                    value={formData.specialNotes}
                     onChange={handleInputChange}
-                    placeholder="Expected guests"
-                    min="1"
-                    max="200"
-                    className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm transition-smooth"
-                    required
+                    onFocus={() => setFocusedField("specialNotes")}
+                    onBlur={() => setFocusedField("")}
+                    placeholder="Tell us about any special requirements or requests..."
+                    rows={4}
+                    className={`w-full px-4 py-3.5 border-2 rounded-xl bg-muted/30 focus:bg-background focus:outline-none text-sm resize-none transition-smooth ${focusedField === "specialNotes" ? "border-primary shadow-lg shadow-primary/20" : "border-border"
+                      }`}
                   />
                 </div>
-              )}
-
-              <div className="animate-fade-in-up" style={{ animationDelay: "0.35s" }}>
-                <label className="block text-xs sm:text-sm font-semibold text-foreground mb-2">Special Requests</label>
-                <textarea
-                  name="specialNotes"
-                  value={formData.specialNotes}
-                  onChange={handleInputChange}
-                  placeholder="Any special requests..."
-                  rows={3}
-                  className="w-full px-3 sm:px-4 py-2 border border-border rounded-lg bg-muted/50 focus:outline-none focus:ring-2 focus:ring-primary text-sm resize-none transition-smooth"
-                />
               </div>
             </div>
 
             <button
-              type="submit"
-              className="w-full bg-primary text-primary-foreground py-2.5 sm:py-3 rounded-lg font-medium hover:opacity-90 transition-smooth text-sm sm:text-base active:scale-95 animate-fade-in-up"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSubmit(e);
+              }}
+              className="w-full bg-gradient-to-r from-primary to-primary/80 text-primary-foreground py-4 rounded-xl font-bold hover:shadow-2xl hover:shadow-primary/30 transition-smooth text-base active:scale-98 animate-fade-in-up flex items-center justify-center gap-3 group"
               style={{ animationDelay: "0.4s" }}
             >
-              Send Booking Request
+              <span>Send Booking Request</span>
+              <span className="group-hover:translate-x-1 transition-transform">→</span>
             </button>
-          </form>
+
+            <p className="text-center text-foreground/50 text-xs mt-4 flex items-center justify-center gap-1.5">
+              <i className="fas fa-lock"></i>
+              Your information is secure and will only be used for booking confirmation
+            </p>
+          </div>
         </div>
       </section>
 

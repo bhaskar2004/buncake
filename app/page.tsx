@@ -93,7 +93,7 @@ export default function Home() {
             {[
               { icon: "fa-bread-slice", label: "Buns" },
               { icon: "fa-cake-candles", label: "Cakes" },
-              { icon: "fa-pie", label: "Pastries" },
+              { icon: "fa-stroopwafel", label: "Pastries" },
               { icon: "fa-cookie", label: "Cookies" },
             ].map((item, index) => (
               <Link
